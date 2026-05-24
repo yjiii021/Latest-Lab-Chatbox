@@ -1,0 +1,102 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-online: var(--online);
+}
+
+/* Dark-first: defaults applied at :root */
+:root {
+  --radius: 1rem;
+  --background: oklch(0.13 0.02 280);
+  --foreground: oklch(0.97 0.005 280);
+  --card: oklch(0.17 0.025 280);
+  --card-foreground: oklch(0.97 0.005 280);
+  --popover: oklch(0.18 0.025 280);
+  --popover-foreground: oklch(0.97 0.005 280);
+  --primary: oklch(0.55 0.22 275);
+  --primary-foreground: oklch(0.98 0 0);
+  --primary-glow: oklch(0.68 0.2 275);
+  --secondary: oklch(0.22 0.03 280);
+  --secondary-foreground: oklch(0.97 0.005 280);
+  --muted: oklch(0.22 0.03 280);
+  --muted-foreground: oklch(0.65 0.02 280);
+  --accent: oklch(0.28 0.08 275);
+  --accent-foreground: oklch(0.97 0.005 280);
+  --destructive: oklch(0.62 0.23 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.25 0.025 280);
+  --input: oklch(0.22 0.025 280);
+  --ring: oklch(0.55 0.22 275);
+  --online: oklch(0.72 0.18 155);
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --shadow-glow: 0 8px 32px -8px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+.light {
+  --background: oklch(0.985 0.003 280);
+  --foreground: oklch(0.18 0.02 280);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 280);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 280);
+  --primary: oklch(0.5 0.22 275);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-glow: oklch(0.62 0.2 275);
+  --secondary: oklch(0.96 0.01 280);
+  --secondary-foreground: oklch(0.2 0.02 280);
+  --muted: oklch(0.96 0.01 280);
+  --muted-foreground: oklch(0.48 0.02 280);
+  --accent: oklch(0.93 0.03 275);
+  --accent-foreground: oklch(0.2 0.02 280);
+  --border: oklch(0.9 0.01 280);
+  --input: oklch(0.94 0.01 280);
+  --ring: oklch(0.5 0.22 275);
+  --online: oklch(0.6 0.18 155);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { height: 100%; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-primary { background-image: var(--gradient-primary); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { scrollbar-width: none; }
+}

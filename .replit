@@ -1,0 +1,50 @@
+modules = ["nodejs-20", "web", "bun-1"]
+[agent]
+expertMode = true
+stack = "BEST_EFFORT_FALLBACK"
+
+[nix]
+channel = "stable-25_05"
+packages = ["zip"]
+
+[userenv]
+
+[userenv.shared]
+VITE_SUPABASE_URL = "https://tfawbzpntthbwspxiknq.supabase.co"
+VITE_SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmYXdienBudHRoYndzcHhpa25xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTI5NjYsImV4cCI6MjA5NTA2ODk2Nn0.8nkD1QOp-oTUzYQ3FX3IKLHFnMc6Kv5I-QTQP-Lwy5M"
+SUPABASE_URL = "https://tfawbzpntthbwspxiknq.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmYXdienBudHRoYndzcHhpa25xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTI5NjYsImV4cCI6MjA5NTA2ODk2Nn0.8nkD1QOp-oTUzYQ3FX3IKLHFnMc6Kv5I-QTQP-Lwy5M"
+VITE_SUPABASE_PROJECT_ID = "tfawbzpntthbwspxiknq"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "NODE_ENV=production bun start.mjs"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["bun", "run", "build"]
+run = ["bun", "start.mjs"]

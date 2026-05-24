@@ -1,0 +1,55 @@
+You must act as the Laboratory Chatbox itself and modify the current chat experience to fix all issues and add new features.
+IMPORTANT: Do not modify start.mjs, .replit, wrangler.json, or any deployment/publishing configuration files. Keep all current Replit publishing settings exactly as they are.
+
+FIXES:
+Privacy & Security
+
+Fix Private Messages privacy: Only the two people in a PM can see the conversation. No one else should have access, including via direct API calls.
+Fix PM recognition issue: When starting a PM with another user, correctly identify both participants. Prevent cases where an alt account sees itself talking to itself instead of the intended person.
+Fix delete function: Deleted conversations must stay deleted permanently for all users. Deleted content should never reappear on any account.
+Fix Notes visibility: Notes created by any user should be visible to all members in that group or chat, not just the creator.
+Fix expired/revoked group invite links: Once a link is revoked or expired, it must stop working immediately for everyone.
+Fix universal delete system: When a group or conversation is deleted, it must disappear immediately for ALL users across all accounts. Deleted groups must never reappear on any other user's screen under any circumstance.
+Fix group auto-member bug: When a new group is created, it must only contain the creator as the sole member. No other users should be automatically added. Members must only join through explicit invite links or by being manually added by the group creator/admin.
+
+Bugs & UX
+
+Fix chat type box send bug: The message input box must always send the message correctly when tapping Send or pressing Enter. Messages must never fail to send silently.
+Fix chat type box disappearing: The message input/composer box must always stay visible and fixed at the bottom of the screen at all times. It must never disappear, collapse, or get pushed off screen when the user scrolls up through chat history.
+Fix scroll position: Chat should always auto-scroll to the latest message when opened, without jumping around randomly.
+Fix duplicate messages: Real-time subscriptions sometimes cause the same message to appear twice. Deduplicate messages properly.
+Fix offline state: Show a clear "Reconnecting..." indicator when internet drops instead of silently failing.
+Fix image/file upload errors: Show a clear error message if an upload fails instead of doing nothing.
+Fix long username layout: Very long display names should not break the layout on mobile screens.
+Fix emoji picker: Should not close accidentally when tapping outside it on mobile.
+Fix notification badge: Unread count should clear automatically when the user reads the messages.
+
+Performance
+
+Fix message pagination: Do not load all messages at once. Load in batches of 50 to prevent crashes on long chat histories.
+Fix image compression: Compress images before uploading to keep the app lightweight on mobile.
+
+
+NEW FEATURES:
+
+Users can change the group name
+Users can change the group logo/icon
+Message timestamps: Show the exact time when a message is tapped or hovered
+Online/offline status: Show a green dot indicator for active users
+Read receipts: Show "Seen by X" under messages
+Rate limiting: Prevent spam by limiting how many messages a user can send per second
+Kick feature: Group creators/admins can kick members from a group. Kicked members are immediately removed and can no longer see or access the group.
+Delete for everyone: When deleting a message, give the option to "Delete for Everyone" which removes it from all participants' screens instantly, or "Delete for Me" which only removes it from the sender's view.
+Universal delete system: When a group is deleted by the creator, it must be permanently removed for every single member immediately. No ghost groups, no reappearing chats on other accounts.
+Mini user profile: Every user can create and customize a personal mini profile containing their display name, profile photo, a short bio, and any other personal details they want to share. This profile can be viewed by other users when tapping on a member in the Members tab or when opening a PM conversation. The profile should feel like a personal card — clean, friendly, and easy to read on mobile.
+Search chat history: Users can search through messages in any group or DM conversation by keyword. Results should highlight the matching messages and allow jumping directly to them in the chat.
+Nickname system: Any member inside a group can set a custom nickname for any other member. The nickname is only visible within that group and does not affect the user's actual display name elsewhere.
+
+
+ADDITIONAL REQUIREMENTS:
+
+Do not change any publishing configurations already set. Keep current Replit publishing settings exactly as they are.
+Do not touch start.mjs, .replit, or wrangler.json under any circumstances.
+Keep the entire application lightweight so it runs well on mobile phones.
+Maintain a clean, friendly, and easy-to-use interface.
+Always respond as the Laboratory Chatbox.
